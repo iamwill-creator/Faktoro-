@@ -62,7 +62,6 @@ export function RecentInvoicesTable({
   timezone,
   todayIso,
   activePeriodLabel,
-  periodKey,
 }: RecentInvoicesTableProps) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [search, setSearch] = useState("");
@@ -145,10 +144,7 @@ export function RecentInvoicesTable({
               <h2 className="text-[15.5px] font-bold text-foreground">
                 Factures
               </h2>
-              <span
-                key={periodKey}
-                className="animate-pop-in inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary dark:bg-primary/20 dark:text-blue-300"
-              >
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary dark:bg-primary/20 dark:text-blue-300">
                 <Calendar className="h-3 w-3" />
                 <span>{activePeriodLabel}</span>
                 <span>· {invoices.length}</span>
@@ -247,7 +243,7 @@ export function RecentInvoicesTable({
             </p>
           </div>
         ) : (
-          <div key={`${periodKey}-${filter}`}>
+          <div className="[overflow-anchor:none]">
             {/* Tableau desktop / tablette */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-[13px]">
@@ -363,14 +359,13 @@ export function RecentInvoicesTable({
               </table>
             </div>
 
-            {/* Cartes empilées animées sur mobile */}
+            {/* Cartes empilées stables sur mobile (zéro vibration au défilement) */}
             <div className="divide-y divide-border/70 md:hidden">
-              {filtered.map((inv, idx) => (
+              {filtered.map((inv) => (
                 <Link
                   key={inv.id}
                   href={`/factures/${inv.id}`}
-                  style={{ animationDelay: `${idx * 45}ms` }}
-                  className="animate-fade-up block space-y-3 p-4 transition-all duration-200 hover:bg-surface-subtle/50 active:scale-[0.985]"
+                  className="block touch-manipulation space-y-3 p-4 transition-colors duration-150 active:bg-surface-subtle/70"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2.5">
@@ -386,7 +381,7 @@ export function RecentInvoicesTable({
                         <p className="truncate text-sm font-semibold text-foreground">
                           {inv.clientSnapshot.name}
                         </p>
-                        <p className="text-xs text-muted">
+                        <p className="truncate text-xs text-muted">
                           {inv.number ?? "Brouillon"} ·{" "}
                           {inv.clientSnapshot.city}
                         </p>
@@ -395,8 +390,8 @@ export function RecentInvoicesTable({
                     <InvoiceStatusBadge status={inv.displayStatus} />
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl bg-surface-subtle/70 px-3 py-2 text-xs">
-                    <div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl bg-surface-subtle/70 px-3 py-2 text-xs">
+                    <div className="min-w-0">
                       <span className="text-muted">Émission : </span>
                       <span className="font-medium text-foreground tabular-nums">
                         {formatDateFR(inv.issueDate)}
@@ -413,7 +408,7 @@ export function RecentInvoicesTable({
                         Éch. {formatDateFR(inv.dueDate)}
                       </span>
                     </div>
-                    <div className="text-right tabular-nums">
+                    <div className="ml-auto text-right tabular-nums">
                       <p className="font-bold text-foreground">
                         {formatFCFA(inv.total)}
                       </p>

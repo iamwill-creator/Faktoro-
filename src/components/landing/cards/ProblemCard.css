@@ -1,0 +1,94 @@
+.lp-problem-card {
+  height: 100%;
+  background-color: var(--lp-surface-lowest);
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--lp-card-border);
+  box-shadow: var(--lp-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .lp-problem-card {
+    padding: 2rem;
+    border-radius: 1.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-problem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--lp-shadow-md);
+    border-color: var(--lp-primary-border-strong);
+  }
+
+  .lp-problem-card:hover .lp-problem-card__icon-box {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+
+.lp-problem-card__icon-box {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-problem-card__icon-svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.lp-problem-card__icon-box--danger {
+  background-color: var(--lp-error-soft);
+  color: var(--lp-error);
+}
+
+.lp-problem-card__icon-box--warning {
+  background-color: var(--lp-secondary-soft);
+  color: var(--lp-secondary-container);
+}
+
+.lp-problem-card__icon-box--primary {
+  background-color: var(--lp-primary-fixed);
+  color: var(--lp-primary-container);
+}
+
+.lp-problem-card__title {
+  margin: 0;
+  font-family: var(--lp-font-display);
+  font-size: 1.1875rem;
+  line-height: 1.65rem;
+  font-weight: 700;
+  color: var(--lp-on-surface);
+}
+
+@media (min-width: 768px) {
+  .lp-problem-card__title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+.lp-problem-card__desc {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.5rem;
+  color: var(--lp-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-problem-card,
+  .lp-problem-card__icon-box {
+    transition: none;
+  }
+}

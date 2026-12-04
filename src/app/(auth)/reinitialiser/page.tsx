@@ -57,10 +57,15 @@ export default function ReinitialiserMotDePassePage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-foreground">
+          <label
+            htmlFor="new-password"
+            className="mb-1.5 block text-xs font-medium text-foreground"
+          >
             Nouveau mot de passe (6 caractères min.)
           </label>
           <input
+            id="new-password"
+            name="password"
             type="password"
             required
             minLength={6}
@@ -73,10 +78,15 @@ export default function ReinitialiserMotDePassePage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-foreground">
+          <label
+            htmlFor="confirm-password"
+            className="mb-1.5 block text-xs font-medium text-foreground"
+          >
             Confirmer le mot de passe
           </label>
           <input
+            id="confirm-password"
+            name="confirmPassword"
             type="password"
             required
             minLength={6}

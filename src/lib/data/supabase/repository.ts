@@ -219,11 +219,11 @@ function mapInvoice(
 export const getCurrentContext = cache(async function getCurrentContext() {
   const supabase = await createClient();
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
 
-  const user = session?.user;
-  if (!user) {
+  if (userError || !user) {
     redirect("/connexion");
   }
 

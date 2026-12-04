@@ -1,0 +1,59 @@
+.lp-section {
+  padding-block: 4.5rem;
+  padding-inline: 1.25rem;
+  scroll-margin-top: 5.25rem;
+}
+
+@media (min-width: 640px) {
+  .lp-section {
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .lp-section {
+    padding-block: 6rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+.lp-section--default {
+  background-color: var(--lp-surface);
+}
+
+.lp-section--muted {
+  background-color: var(--lp-bg);
+}
+
+.lp-section--roundedTop {
+  background-color: var(--lp-bg);
+  border-top-left-radius: 2rem;
+  border-top-right-radius: 2rem;
+}
+
+@media (min-width: 768px) {
+  .lp-section--roundedTop {
+    border-top-left-radius: var(--lp-radius-2xl);
+    border-top-right-radius: var(--lp-radius-2xl);
+  }
+}
+
+.lp-section--inverse {
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(47, 111, 237, 0.28) 0%,
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      var(--lp-inverse-surface) 0%,
+      var(--lp-inverse-surface-deep) 100%
+    );
+  color: var(--lp-inverse-on-surface);
+}
+
+.lp-section__container {
+  width: 100%;
+  max-width: var(--lp-container-max);
+  margin-inline: auto;
+}

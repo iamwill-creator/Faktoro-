@@ -16,13 +16,43 @@ const PROTECTED_PREFIXES = [
 const AUTH_ROUTES = ["/connexion", "/inscription"];
 
 export async function proxy(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
+  const pathname = request.nextUrl.pathname;
+
+  const isProtected = PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+  const isAuthRoute = AUTH_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
+
+  // Les routes publiques (ex. landing page "/", "/facture/[token]") passent immédiatement sans latence réseau
+  if (!isProtected && !isAuthRoute) {
+    return NextResponse.next({ request });
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) {
-    return supabaseResponse;
+    return NextResponse.next({ request });
   }
+
+  const allCookies = request.cookies.getAll();
+  const hasSupabaseCookies = allCookies.some((cookie) =>
+    cookie.name.startsWith("sb-")
+  );
+
+  // Aucun cookie de session : accès immédiat aux pages d'auth, redirection immédiate depuis les pages protégées
+  if (!hasSupabaseCookies) {
+    if (isProtected) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/connexion";
+      redirectUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(redirectUrl);
+    }
+    return NextResponse.next({ request });
+  }
+
+  let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -41,24 +71,39 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  const isAuthenticated = Boolean(session?.user);
+  let isAuthenticated = false;
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-  const isProtected = PROTECTED_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
-  const isAuthRoute = AUTH_ROUTES.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`)
-  );
+    if (error || !user) {
+      // Nettoyage des cookies expirés/invalides pour éviter toute boucle de redirection
+      for (const cookie of allCookies) {
+        if (cookie.name.startsWith("sb-")) {
+          supabaseResponse.cookies.delete(cookie.name);
+        }
+      }
+      isAuthenticated = false;
+    } else {
+      isAuthenticated = true;
+    }
+  } catch {
+    isAuthenticated = false;
+  }
 
   if (!isAuthenticated && isProtected) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/connexion";
     redirectUrl.searchParams.set("next", pathname);
-    return NextResponse.redirect(redirectUrl);
+    const redirectResponse = NextResponse.redirect(redirectUrl);
+    for (const cookie of allCookies) {
+      if (cookie.name.startsWith("sb-")) {
+        redirectResponse.cookies.delete(cookie.name);
+      }
+    }
+    return redirectResponse;
   }
 
   if (isAuthenticated && isAuthRoute) {

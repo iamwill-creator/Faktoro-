@@ -1,0 +1,100 @@
+.lp-testimonial-card {
+  height: 100%;
+  background-color: var(--lp-surface-lowest);
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--lp-card-border);
+  box-shadow: var(--lp-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .lp-testimonial-card {
+    padding: 2rem;
+    border-radius: 1.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--lp-shadow-md);
+    border-color: var(--lp-primary-border-strong);
+  }
+}
+
+.lp-testimonial-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lp-testimonial-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  color: var(--lp-secondary-container);
+}
+
+.lp-testimonial-card__star-svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.lp-testimonial-card__quote {
+  margin: 0;
+  font-size: 0.96875rem;
+  line-height: 1.625rem;
+  font-style: italic;
+  color: var(--lp-on-surface);
+}
+
+.lp-testimonial-card__author-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lp-card-border);
+}
+
+.lp-testimonial-card__avatar {
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 50%;
+  background-color: var(--lp-primary-fixed);
+  color: var(--lp-primary);
+  font-weight: 800;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-testimonial-card__name {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: var(--lp-on-surface);
+}
+
+.lp-testimonial-card__role {
+  margin: 0.1rem 0 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+  color: var(--lp-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-testimonial-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,142 @@
+.lp-section-header {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-bottom: 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .lp-section-header {
+    margin-bottom: 4rem;
+    gap: 1.05rem;
+  }
+}
+
+.lp-section-header__badge-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lp-section-header__dot-left,
+.lp-section-header__dot-right {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--lp-primary-container),
+    var(--lp-secondary-container)
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.lp-section-header__dot-left {
+  animation: lpHeaderOrbLeft 4.2s ease-in-out infinite;
+}
+
+.lp-section-header__dot-right {
+  animation: lpHeaderOrbRight 4.2s ease-in-out infinite 0.9s;
+}
+
+.lp-section-header__title {
+  margin: 0;
+  font-family: var(--lp-font-display);
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--lp-brand-navy);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .lp-section-header__title {
+    font-size: 2.125rem;
+    line-height: 2.625rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .lp-section-header__title {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+}
+
+/* Rappel subtil des 3 couleurs du monogramme Faktoro (Bleu, Orange, Vert) */
+.lp-section-header__accent-bar {
+  width: 3.25rem;
+  height: 0.25rem;
+  border-radius: var(--lp-radius-pill);
+  background: linear-gradient(
+    90deg,
+    #004e92 0%,
+    var(--lp-primary-container) 50%,
+    #ff6b00 100%
+  );
+  background-size: 200% 100%;
+  animation: lpAccentShimmer 5s ease-in-out infinite;
+}
+
+.lp-section-header__subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: var(--lp-on-surface-variant);
+  max-width: 36rem;
+}
+
+@media (min-width: 768px) {
+  .lp-section-header__subtitle {
+    font-size: 1rem;
+    line-height: 1.625rem;
+  }
+}
+
+@keyframes lpHeaderOrbLeft {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4px, -4px) scale(1.3);
+  }
+}
+
+@keyframes lpHeaderOrbRight {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4px, -3px) scale(1.3);
+  }
+}
+
+@keyframes lpAccentShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+    transform: scaleX(0.92);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: scaleX(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-section-header__dot-left,
+  .lp-section-header__dot-right,
+  .lp-section-header__accent-bar {
+    animation: none;
+  }
+}

@@ -1,0 +1,226 @@
+.lp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: var(--lp-radius-pill);
+  font-family: var(--lp-font-body);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lp-btn:focus-visible {
+  outline: 2px solid var(--lp-primary-container);
+  outline-offset: 3px;
+}
+
+.lp-btn--sm {
+  padding: 0.5625rem 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.lp-btn--md {
+  padding: 0.8125rem 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+.lp-btn--lg {
+  width: 100%;
+  padding: 0.96875rem 1.875rem;
+  font-size: 0.96875rem;
+  line-height: 1.375rem;
+}
+
+@media (min-width: 640px) {
+  .lp-btn--lg {
+    width: auto;
+    padding: 1.03125rem 2.125rem;
+  }
+}
+
+.lp-btn--full {
+  width: 100%;
+}
+
+/* Bouton primaire Bleu Faktoro (#2f6fed -> #245bd1) */
+.lp-btn--primary {
+  background-color: var(--lp-primary-container);
+  color: var(--lp-on-primary);
+  box-shadow: 0 8px 20px -4px rgba(47, 111, 237, 0.36);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--primary:hover {
+    background-color: var(--lp-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -4px rgba(47, 111, 237, 0.46);
+  }
+}
+
+.lp-btn--primary:active {
+  background-color: var(--lp-primary-deep);
+  transform: scale(0.96);
+}
+
+/* CTA Principal Hero — Animation dédiée au survol (desktop) et au clic/tap (mobile & desktop) */
+.lp-btn--heroPrimary {
+  background: linear-gradient(
+    135deg,
+    #004e92 0%,
+    var(--lp-primary-container) 52%,
+    #3b82f6 100%
+  );
+  background-size: 180% 180%;
+  color: var(--lp-on-primary);
+  box-shadow:
+    0 12px 28px -6px rgba(47, 111, 237, 0.45),
+    0 2px 6px rgba(6, 26, 72, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.lp-btn__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lp-btn__shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: skewX(-24deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--heroPrimary:hover {
+    transform: translateY(-3px) scale(1.02);
+    background-position: 100% 50%;
+    box-shadow:
+      0 18px 38px -6px rgba(47, 111, 237, 0.55),
+      0 0 0 4px rgba(47, 111, 237, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .lp-btn--heroPrimary:hover .lp-btn__shine::before {
+    left: 155%;
+  }
+}
+
+.lp-btn--heroPrimary:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow:
+    0 6px 14px -4px rgba(47, 111, 237, 0.5),
+    0 0 0 5px rgba(47, 111, 237, 0.22);
+  transition-duration: 0.08s;
+}
+
+.lp-btn--secondary {
+  background-color: var(--lp-surface-lowest);
+  color: var(--lp-on-surface);
+  border-color: var(--lp-card-border);
+  box-shadow: var(--lp-shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--secondary:hover {
+    background-color: var(--lp-primary-fixed);
+    border-color: var(--lp-primary-border-strong);
+    color: var(--lp-primary);
+    transform: translateY(-2px);
+  }
+}
+
+.lp-btn--secondary:active {
+  transform: scale(0.97);
+}
+
+.lp-btn--tonal {
+  background-color: var(--lp-primary-fixed);
+  color: var(--lp-primary);
+  border-color: var(--lp-primary-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--tonal:hover {
+    background-color: var(--lp-surface-high);
+    transform: translateY(-2px);
+  }
+}
+
+.lp-btn--tonal:active {
+  transform: scale(0.97);
+}
+
+.lp-btn--ghost {
+  background-color: transparent;
+  color: var(--lp-on-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--ghost:hover {
+    color: var(--lp-primary);
+    background-color: var(--lp-surface-low);
+  }
+}
+
+.lp-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-btn__arrow {
+  position: relative;
+  z-index: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn--heroPrimary:hover .lp-btn__arrow,
+  .lp-btn--primary:hover .lp-btn__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.lp-btn--heroPrimary:active .lp-btn__arrow {
+  transform: translateX(6px) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn,
+  .lp-btn__shine::before,
+  .lp-btn__arrow {
+    transition: none;
+  }
+}

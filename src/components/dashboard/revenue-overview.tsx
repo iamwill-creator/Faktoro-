@@ -155,7 +155,6 @@ export function RevenueOverview({
   invoices,
   timezone,
   todayIso,
-  periodKey,
 }: RevenueOverviewProps) {
   const [granularity, setGranularity] = useState<RevenueGranularity>("monthly");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -163,6 +162,38 @@ export function RevenueOverview({
   const [activeStatus, setActiveStatus] =
     useState<InvoiceDisplayStatus | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  function handleBarPointerEnter(
+    e: React.PointerEvent<HTMLElement>,
+    label: string
+  ) {
+    if (e.pointerType === "mouse") {
+      setActiveBar(label);
+    }
+  }
+
+  function handleBarPointerLeave(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType === "mouse") {
+      setActiveBar(null);
+    }
+  }
+
+  function handleStatusPointerEnter(
+    e: React.PointerEvent<SVGElement | HTMLElement>,
+    status: InvoiceDisplayStatus
+  ) {
+    if (e.pointerType === "mouse") {
+      setActiveStatus(status);
+    }
+  }
+
+  function handleStatusPointerLeave(
+    e: React.PointerEvent<SVGElement | HTMLElement>
+  ) {
+    if (e.pointerType === "mouse") {
+      setActiveStatus(null);
+    }
+  }
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -187,6 +218,10 @@ export function RevenueOverview({
   const maxAmount = Math.max(...points.flatMap((d) => [d.billed, d.paid]), 1);
   const totalSeriesBilled = points.reduce((s, p) => s + p.billed, 0);
   const totalSeriesPaid = points.reduce((s, p) => s + p.paid, 0);
+  const totalSeriesRate =
+    totalSeriesBilled > 0
+      ? Math.round((totalSeriesPaid / totalSeriesBilled) * 100)
+      : 0;
 
   const activePoint = activeBar
     ? points.find((p) => p.label === activeBar) ?? null
@@ -273,18 +308,18 @@ export function RevenueOverview({
                   <button
                     key={status}
                     type="button"
-                    onMouseEnter={() => setActiveStatus(status)}
-                    onMouseLeave={() => setActiveStatus(null)}
+                    onPointerEnter={(e) => handleStatusPointerEnter(e, status)}
+                    onPointerLeave={handleStatusPointerLeave}
                     onClick={() =>
                       setActiveStatus((prev) =>
                         prev === status ? null : status
                       )
                     }
                     className={cn(
-                      "block w-full rounded-lg px-2 py-1.5 -mx-2 text-left transition-all duration-200 active:scale-[0.985]",
+                      "block w-full touch-manipulation rounded-lg px-2 py-1.5 text-left transition-colors duration-150",
                       isHighlighted
                         ? "bg-surface-subtle ring-1 ring-border"
-                        : "hover:bg-surface-subtle/60"
+                        : "sm:hover:bg-surface-subtle/60"
                     )}
                   >
                     <div className="flex items-center justify-between text-xs">
@@ -335,10 +370,7 @@ export function RevenueOverview({
                 Aucune facture sur la période sélectionnée.
               </p>
             ) : (
-              <div
-                key={`pie-${periodKey ?? ""}-${totalInvoicesCount}`}
-                className="animate-pie-in flex flex-col items-center gap-4 sm:flex-row"
-              >
+              <div className="flex flex-col items-center gap-4 sm:flex-row">
                 <div className="relative h-36 w-36 shrink-0">
                   <svg
                     viewBox="0 0 110 110"
@@ -370,8 +402,10 @@ export function RevenueOverview({
                           strokeDashoffset={seg.dashOffset}
                           aria-label={`${seg.meta.label} : ${seg.pct} % (${seg.count})`}
                           className="cursor-pointer transition-all duration-300"
-                          onMouseEnter={() => setActiveStatus(seg.status)}
-                          onMouseLeave={() => setActiveStatus(null)}
+                          onPointerEnter={(e) =>
+                            handleStatusPointerEnter(e, seg.status)
+                          }
+                          onPointerLeave={handleStatusPointerLeave}
                           onClick={() =>
                             setActiveStatus((prev) =>
                               prev === seg.status ? null : seg.status
@@ -403,18 +437,20 @@ export function RevenueOverview({
                         <button
                           key={s.status}
                           type="button"
-                          onMouseEnter={() => setActiveStatus(s.status)}
-                          onMouseLeave={() => setActiveStatus(null)}
+                          onPointerEnter={(e) =>
+                            handleStatusPointerEnter(e, s.status)
+                          }
+                          onPointerLeave={handleStatusPointerLeave}
                           onClick={() =>
                             setActiveStatus((prev) =>
                               prev === s.status ? null : s.status
                             )
                           }
                           className={cn(
-                            "flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-[11.5px] transition-all duration-200 active:scale-95",
+                            "flex touch-manipulation items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-[11.5px] transition-colors duration-150",
                             isActive
-                              ? "border-primary/40 bg-primary-soft/60 shadow-2xs scale-[1.02]"
-                              : "border-border/60 bg-surface-subtle/40 hover:bg-surface-subtle"
+                              ? "border-primary/40 bg-primary-soft/60 shadow-2xs"
+                              : "border-border/60 bg-surface-subtle/40 sm:hover:bg-surface-subtle"
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-1.5">
@@ -451,7 +487,7 @@ export function RevenueOverview({
                     onClick={() => setDropdownOpen((o) => !o)}
                     aria-haspopup="listbox"
                     aria-expanded={dropdownOpen}
-                    className="group -ml-2 inline-flex items-center gap-2 rounded-xl border border-transparent px-2 py-1 text-left text-[15.5px] font-bold text-foreground transition-all hover:border-border hover:bg-surface-subtle active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="group inline-flex touch-manipulation items-center gap-2 rounded-xl border border-transparent py-1 pr-2 text-left text-[15.5px] font-bold text-foreground transition-colors sm:-ml-2 sm:px-2 sm:hover:border-border sm:hover:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <span>{currentSeries.title}</span>
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-105">
@@ -518,14 +554,15 @@ export function RevenueOverview({
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-border/70 bg-surface-subtle/50 px-3.5 py-2.5 text-xs">
+            {/* Résumé Desktop (inchangé sur PC) */}
+            <div className="mt-4 hidden flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-border/70 bg-surface-subtle/50 px-3.5 py-2.5 text-xs sm:flex">
               <div>
                 <span className="text-muted">Total facturé : </span>
                 <strong className="font-bold text-foreground tabular-nums">
                   {formatFCFA(totalSeriesBilled)}
                 </strong>
               </div>
-              <span className="hidden text-border-strong sm:inline">•</span>
+              <span className="text-border-strong">•</span>
               <div>
                 <span className="text-muted">Total encaissé : </span>
                 <strong className="font-bold text-emerald-600 tabular-nums dark:text-emerald-400">
@@ -534,37 +571,50 @@ export function RevenueOverview({
               </div>
             </div>
 
-            {/* Détail responsive sur mobile : toujours lisible en pleine largeur sans débordement */}
-            {activePoint && (
-              <div className="animate-pop-in mt-3 rounded-xl border border-primary/30 bg-primary-soft/40 p-3 text-xs sm:hidden dark:bg-primary/10">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-foreground">
-                    {activePoint.fullLabel}
+            {/* Encart Mobile à hauteur 100 % fixe (zéro saut vertical au clic ou au scroll) */}
+            <div
+              className={cn(
+                "mt-4 rounded-xl border p-3 text-xs transition-colors duration-150 sm:hidden",
+                activePoint
+                  ? "border-primary/30 bg-primary-soft/40 dark:bg-primary/10"
+                  : "border-border/70 bg-surface-subtle/50"
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate font-bold text-foreground">
+                  {activePoint
+                    ? activePoint.fullLabel
+                    : "Total période · Touchez une barre"}
+                </span>
+                <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-[11px] font-bold text-foreground tabular-nums ring-1 ring-border">
+                  Taux : {activePoint ? activePointRate : totalSeriesRate} %
+                </span>
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
+                <div className="min-w-0 rounded-lg bg-surface/90 px-2.5 py-1.5 ring-1 ring-border/70">
+                  <span className="block text-[10.5px] text-muted">
+                    Facturé
                   </span>
-                  <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-bold text-foreground tabular-nums ring-1 ring-border">
-                    Taux : {activePointRate} %
+                  <span className="block truncate font-bold text-primary">
+                    {formatAmountNumber(
+                      activePoint ? activePoint.billed : totalSeriesBilled
+                    )}{" "}
+                    FCFA
                   </span>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
-                  <div className="rounded-lg bg-surface/90 px-2.5 py-1.5 ring-1 ring-border/70">
-                    <span className="block text-[10.5px] text-muted">
-                      Facturé
-                    </span>
-                    <span className="font-bold text-primary">
-                      {formatAmountNumber(activePoint.billed)} FCFA
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-surface/90 px-2.5 py-1.5 ring-1 ring-border/70">
-                    <span className="block text-[10.5px] text-muted">
-                      Encaissé
-                    </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                      {formatAmountNumber(activePoint.paid)} FCFA
-                    </span>
-                  </div>
+                <div className="min-w-0 rounded-lg bg-surface/90 px-2.5 py-1.5 ring-1 ring-border/70">
+                  <span className="block text-[10.5px] text-muted">
+                    Encaissé
+                  </span>
+                  <span className="block truncate font-bold text-emerald-600 dark:text-emerald-400">
+                    {formatAmountNumber(
+                      activePoint ? activePoint.paid : totalSeriesPaid
+                    )}{" "}
+                    FCFA
+                  </span>
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           <div
@@ -573,7 +623,7 @@ export function RevenueOverview({
               gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))`,
             }}
             className={cn(
-              "mt-6 grid h-60 items-end pt-8",
+              "mt-4 grid h-56 touch-pan-y select-none items-end pt-4 sm:mt-6 sm:h-60 sm:pt-8",
               points.length > 6 ? "gap-1 sm:gap-2.5" : "gap-2 sm:gap-5"
             )}
           >
@@ -602,14 +652,14 @@ export function RevenueOverview({
                 <button
                   key={point.label}
                   type="button"
-                  onMouseEnter={() => setActiveBar(point.label)}
-                  onMouseLeave={() => setActiveBar(null)}
+                  onPointerEnter={(e) => handleBarPointerEnter(e, point.label)}
+                  onPointerLeave={handleBarPointerLeave}
                   onClick={() =>
                     setActiveBar((prev) =>
                       prev === point.label ? null : point.label
                     )
                   }
-                  className="group relative flex h-full min-w-0 flex-col items-center justify-end focus:outline-none"
+                  className="group relative flex h-full min-w-0 touch-manipulation flex-col items-center justify-end focus:outline-none"
                 >
                   {isSelected && (
                     <div

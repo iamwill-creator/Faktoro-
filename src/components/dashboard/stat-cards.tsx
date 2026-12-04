@@ -33,7 +33,6 @@ export function DashboardStatCards({
   overdueCount,
   overdueAmount,
   periodBadgeLabel,
-  animationKey,
 }: DashboardStatCardsProps) {
   const collectionRate =
     billedAmount > 0 ? Math.round((paidAmount / billedAmount) * 100) : 0;
@@ -111,7 +110,7 @@ export function DashboardStatCards({
         const Icon = card.icon;
         return (
           <Reveal key={card.title} delayMs={index * 70}>
-            <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,40,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_10px_26px_-6px_rgba(15,23,42,0.08)] active:scale-[0.985]">
+            <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,40,0.03)] transition-shadow duration-300 sm:transition-all sm:hover:-translate-y-1 sm:hover:border-primary/35 sm:hover:shadow-[0_10px_26px_-6px_rgba(15,23,42,0.08)]">
               <span
                 aria-hidden="true"
                 className={cn(
@@ -123,7 +122,7 @@ export function DashboardStatCards({
               <div className="flex items-start justify-between gap-3">
                 <span
                   className={cn(
-                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 group-active:scale-95",
+                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 sm:group-hover:scale-110 sm:group-hover:-rotate-3",
                     card.iconTone
                   )}
                 >
@@ -132,7 +131,7 @@ export function DashboardStatCards({
 
                 <span
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold transition-transform duration-200 group-hover:scale-105",
+                    "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold transition-transform duration-200 sm:group-hover:scale-105",
                     card.badgeTone
                   )}
                 >
@@ -143,10 +142,7 @@ export function DashboardStatCards({
                 </span>
               </div>
 
-              <div
-                key={`${card.title}-${animationKey ?? ""}`}
-                className="animate-fade-up mt-4"
-              >
+              <div className="mt-4">
                 <p className="text-[13px] font-medium text-muted">
                   {card.title}
                 </p>

@@ -24,31 +24,61 @@ globalForRate.__faktoroResetRateLimit = resetRateMap;
 export async function signInAction(input: {
   email: string;
   password: string;
-}): Promise<AuthActionResult> {
+}): Promise<AuthActionResult<{ redirectTo: string }>> {
   const email = input.email.trim().toLowerCase();
   const password = input.password;
   if (!email || !password) {
-    return { ok: false, error: "Veuillez saisir votre e-mail et votre mot de passe." };
+    return {
+      ok: false,
+      error: "Veuillez saisir votre e-mail et votre mot de passe.",
+    };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
-  if (error) {
-    if (error.message.toLowerCase().includes("invalid login")) {
-      return { ok: false, error: "Adresse e-mail ou mot de passe incorrect." };
-    }
-    if (error.message.toLowerCase().includes("email not confirmed")) {
+    if (error || !data.user) {
+      const msg = (error?.message ?? "").toLowerCase();
+      if (msg.includes("invalid login")) {
+        return { ok: false, error: "Adresse e-mail ou mot de passe incorrect." };
+      }
+      if (msg.includes("email not confirmed")) {
+        return {
+          ok: false,
+          error:
+            "Veuillez confirmer votre adresse e-mail via le lien reçu avant de vous connecter.",
+        };
+      }
       return {
         ok: false,
-        error: "Veuillez confirmer votre adresse e-mail via le lien reçu avant de vous connecter.",
+        error: error?.message ?? "Impossible de vous connecter pour le moment.",
       };
     }
-    return { ok: false, error: error.message };
-  }
 
-  revalidatePath("/", "layout");
-  return { ok: true, data: undefined };
+    const { data: membership } = await supabase
+      .from("memberships")
+      .select("org_id")
+      .eq("user_id", data.user.id)
+      .limit(1)
+      .maybeSingle();
+
+    return {
+      ok: true,
+      data: {
+        redirectTo: membership?.org_id ? "/tableau-de-bord" : "/bienvenue",
+      },
+    };
+  } catch {
+    return {
+      ok: false,
+      error:
+        "Erreur de connexion au serveur d'authentification. Vérifiez votre accès Internet et réessayez.",
+    };
+  }
 }
 
 export async function signUpAction(input: {
@@ -73,26 +103,33 @@ export async function signUpAction(input: {
     };
   }
 
-  const supabase = await createClient();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: fullName },
-      emailRedirectTo: `${siteUrl}/auth/callback?next=/bienvenue`,
-    },
-  });
+  try {
+    const supabase = await createClient();
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
+        emailRedirectTo: `${siteUrl}/auth/callback?next=/bienvenue`,
+      },
+    });
 
-  if (error) {
-    return { ok: false, error: error.message };
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    return {
+      ok: true,
+      data: { needsEmailConfirmation: !data.session },
+    };
+  } catch {
+    return {
+      ok: false,
+      error:
+        "Impossible de joindre le serveur d'inscription. Vérifiez votre connexion et réessayez.",
+    };
   }
-
-  revalidatePath("/", "layout");
-  return {
-    ok: true,
-    data: { needsEmailConfirmation: !data.session },
-  };
 }
 
 export async function signOutAction(): Promise<void> {

@@ -76,10 +76,15 @@ export default function MotDePasseOubliePage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-foreground">
+          <label
+            htmlFor="reset-email"
+            className="mb-1.5 block text-xs font-medium text-foreground"
+          >
             Adresse e-mail
           </label>
           <input
+            id="reset-email"
+            name="email"
             type="email"
             required
             autoComplete="email"

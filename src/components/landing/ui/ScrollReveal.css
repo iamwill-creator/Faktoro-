@@ -1,0 +1,36 @@
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.lp-reveal--delay-0 {
+  transition-delay: 0ms;
+}
+
+.lp-reveal--delay-1 {
+  transition-delay: 90ms;
+}
+
+.lp-reveal--delay-2 {
+  transition-delay: 180ms;
+}
+
+.lp-reveal--delay-3 {
+  transition-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

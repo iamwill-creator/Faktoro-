@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Faktoro Landing Page — Design Tokens Unifiés avec le SaaS Faktoro
+   Bleu Nuit Officiel (#061A48) · Bleu Primaire (#2f6fed) · Gris Clair (#f4f5f7)
+   ========================================================================== */
+
+.faktoro-landing {
+  scroll-behavior: smooth;
+  /* Palette 100 % alignée sur globals.css & FaktoroLogo */
+  --lp-bg: #f4f5f7;
+  --lp-surface: #f8fafc;
+  --lp-surface-lowest: #ffffff;
+  --lp-surface-low: #eef2f7;
+  --lp-surface-container: #e6ecf5;
+  --lp-surface-high: #dce6f7;
+  --lp-surface-highest: #cfddf2;
+
+  --lp-brand-navy: #061a48;
+  --lp-on-surface: #111827;
+  --lp-on-surface-variant: #4b5563;
+  --lp-outline: #6b7280;
+  --lp-outline-variant: #e6e8ec;
+
+  --lp-primary: #245bd1;
+  --lp-primary-container: #2f6fed;
+  --lp-primary-deep: #1d4ed8;
+  --lp-primary-bright: #3b82f6;
+  --lp-primary-fixed: #eaf1fe;
+  --lp-primary-border: rgba(47, 111, 237, 0.22);
+  --lp-primary-border-strong: rgba(47, 111, 237, 0.36);
+  --lp-primary-glow: rgba(47, 111, 237, 0.24);
+  --lp-on-primary: #ffffff;
+
+  --lp-secondary: #b45309;
+  --lp-secondary-container: #f59e0b;
+  --lp-secondary-soft: rgba(245, 158, 11, 0.14);
+
+  --lp-tertiary: #15803d;
+  --lp-tertiary-soft: rgba(22, 163, 74, 0.12);
+  --lp-tertiary-accent: #16a34a;
+
+  --lp-error: #dc2626;
+  --lp-error-soft: rgba(220, 38, 38, 0.1);
+
+  --lp-inverse-surface: #061a48;
+  --lp-inverse-surface-deep: #09152e;
+  --lp-inverse-on-surface: #f1f5f9;
+  --lp-inverse-primary: #93c5fd;
+
+  --lp-nav-bg: rgba(255, 255, 255, 0.88);
+  --lp-nav-border: #e6e8ec;
+  --lp-card-border: #e6e8ec;
+  --lp-shadow-sm: 0 2px 10px -2px rgba(6, 26, 72, 0.06);
+  --lp-shadow-md: 0 14px 32px -8px rgba(47, 111, 237, 0.15), 0 6px 16px -4px rgba(6, 26, 72, 0.06);
+  --lp-shadow-lg: 0 24px 54px -12px rgba(47, 111, 237, 0.22), 0 12px 24px -8px rgba(6, 26, 72, 0.08);
+
+  /* Typographie unifiée Inter Variable (comme connexion & tableau de bord) */
+  --lp-font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --lp-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Espacements & Rayons */
+  --lp-container-max: 1200px;
+  --lp-radius-sm: 0.75rem;
+  --lp-radius-md: 1rem;
+  --lp-radius-lg: 1.5rem;
+  --lp-radius-xl: 2rem;
+  --lp-radius-2xl: 3rem;
+  --lp-radius-pill: 9999px;
+
+  background-color: var(--lp-bg);
+  color: var(--lp-on-surface);
+  font-family: var(--lp-font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dark .faktoro-landing {
+  --lp-bg: #0b0f17;
+  --lp-surface: #0e1420;
+  --lp-surface-lowest: #111827;
+  --lp-surface-low: #131c2e;
+  --lp-surface-container: #19243a;
+  --lp-surface-high: #1f2d47;
+  --lp-surface-highest: #273859;
+
+  --lp-brand-navy: #ffffff;
+  --lp-on-surface: #f3f4f6;
+  --lp-on-surface-variant: #9ca3af;
+  --lp-outline: #6b7280;
+  --lp-outline-variant: #1f2937;
+
+  --lp-primary: #60a5fa;
+  --lp-primary-container: #3b82f6;
+  --lp-primary-deep: #2563eb;
+  --lp-primary-bright: #60a5fa;
+  --lp-primary-fixed: rgba(59, 130, 246, 0.16);
+  --lp-primary-border: rgba(59, 130, 246, 0.28);
+  --lp-primary-border-strong: rgba(59, 130, 246, 0.45);
+  --lp-primary-glow: rgba(59, 130, 246, 0.28);
+  --lp-on-primary: #ffffff;
+
+  --lp-secondary: #fbbf24;
+  --lp-secondary-container: #fbbf24;
+  --lp-secondary-soft: rgba(251, 191, 36, 0.16);
+
+  --lp-tertiary: #4ade80;
+  --lp-tertiary-soft: rgba(34, 197, 94, 0.15);
+  --lp-tertiary-accent: #22c55e;
+
+  --lp-error: #f87171;
+  --lp-error-soft: rgba(248, 113, 113, 0.15);
+
+  --lp-inverse-surface: #111827;
+  --lp-inverse-surface-deep: #0b0f17;
+  --lp-inverse-on-surface: #f3f4f6;
+  --lp-inverse-primary: #93c5fd;
+
+  --lp-nav-bg: rgba(17, 24, 39, 0.88);
+  --lp-nav-border: #1f2937;
+  --lp-card-border: #1f2937;
+  --lp-shadow-sm: 0 6px 20px -4px rgba(0, 0, 0, 0.35);
+  --lp-shadow-md: 0 16px 38px -8px rgba(37, 99, 235, 0.25), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+  --lp-shadow-lg: 0 28px 64px -12px rgba(37, 99, 235, 0.32), 0 14px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+.faktoro-landing ::selection {
+  background-color: var(--lp-primary-container);
+  color: var(--lp-on-primary);
+}

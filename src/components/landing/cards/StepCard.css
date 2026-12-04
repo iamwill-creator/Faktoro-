@@ -1,0 +1,122 @@
+.lp-step-card {
+  position: relative;
+  height: 100%;
+  background-color: var(--lp-surface-lowest);
+  padding: 1.875rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--lp-card-border);
+  box-shadow: var(--lp-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .lp-step-card {
+    padding: 2.125rem;
+    border-radius: 1.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--lp-shadow-md);
+    border-color: var(--lp-primary-border-strong);
+  }
+
+  .lp-step-card:hover .lp-step-card__watermark {
+    transform: translateY(-2px) scale(1.06);
+    color: rgba(47, 111, 237, 0.22);
+  }
+}
+
+.lp-step-card__watermark {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-family: var(--lp-font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 800;
+  color: rgba(47, 111, 237, 0.13);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.lp-step-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lp-step-card__circle {
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #004e92 0%,
+    var(--lp-primary-container) 100%
+  );
+  color: var(--lp-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--lp-font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(47, 111, 237, 0.28);
+}
+
+.lp-step-card__mini-icon-wrap {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--lp-primary-fixed);
+  color: var(--lp-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-step-card__mini-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.lp-step-card__title {
+  margin: 0.25rem 0 0 0;
+  font-family: var(--lp-font-display);
+  font-size: 1.2rem;
+  line-height: 1.7rem;
+  font-weight: 700;
+  color: var(--lp-on-surface);
+}
+
+@media (min-width: 768px) {
+  .lp-step-card__title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+.lp-step-card__desc {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.55rem;
+  color: var(--lp-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-step-card,
+  .lp-step-card__watermark {
+    transition: none;
+  }
+}

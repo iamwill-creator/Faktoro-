@@ -26,10 +26,10 @@ export function FilterPill({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        "inline-flex touch-manipulation items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all duration-200 ease-out sm:hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         active
-          ? "scale-[1.03] bg-primary text-white font-semibold shadow-[0_4px_12px_rgba(47,111,237,0.28)]"
-          : "border border-transparent bg-surface-subtle/80 text-muted hover:border-border hover:bg-surface hover:text-foreground",
+          ? "sm:scale-[1.03] bg-primary text-white font-semibold shadow-[0_4px_12px_rgba(47,111,237,0.28)]"
+          : "border border-transparent bg-surface-subtle/80 text-muted sm:hover:border-border sm:hover:bg-surface sm:hover:text-foreground",
         className
       )}
     >

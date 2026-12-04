@@ -123,13 +123,18 @@ export function DashboardView({
       if (e.key === "Escape") setCalendarOpen(false);
     }
 
+    const isDesktopViewport = window.innerWidth >= 640;
     window.addEventListener("resize", updatePopoverPosition);
-    window.addEventListener("scroll", updatePopoverPosition, true);
+    if (isDesktopViewport) {
+      window.addEventListener("scroll", updatePopoverPosition, true);
+    }
     document.addEventListener("mousedown", handleOutside);
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("resize", updatePopoverPosition);
-      window.removeEventListener("scroll", updatePopoverPosition, true);
+      if (isDesktopViewport) {
+        window.removeEventListener("scroll", updatePopoverPosition, true);
+      }
       document.removeEventListener("mousedown", handleOutside);
       window.removeEventListener("keydown", handleKeyDown);
     };
@@ -516,7 +521,7 @@ export function DashboardView({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 [overflow-anchor:none]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Breadcrumbs
@@ -583,7 +588,7 @@ export function DashboardView({
                         setCalendarOpen(false);
                       }}
                       className={cn(
-                        "rounded-xl px-2.5 py-2 text-center text-xs font-medium transition-all duration-200 active:scale-95 sm:py-1.5",
+                        "touch-manipulation rounded-xl px-2.5 py-2 text-center text-xs font-medium transition-colors duration-150 sm:py-1.5 sm:transition-all",
                         active
                           ? "bg-primary-soft text-primary font-semibold shadow-2xs sm:scale-[1.03] dark:bg-primary/20 dark:text-blue-300"
                           : "text-muted hover:bg-surface-subtle hover:text-foreground"
